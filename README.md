@@ -1,5 +1,7 @@
 # Applied AI Study Notes
 
+[🇧🇷 Versão em português](https://github.com/ViniciusAdati/applied-ai-study-notes/tree/pt-br)
+
 My study notes on applied AI: what each course covers, the ideas I want to keep, and the project where I put them into practice.
 
 > 🇧🇷 **Em resumo:** minhas anotações de estudo em IA aplicada. Para cada curso, registro as ideias principais, um guia rápido para consulta e o projeto em que coloquei o conteúdo em prática.
