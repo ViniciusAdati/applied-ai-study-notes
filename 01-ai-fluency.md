@@ -1,85 +1,85 @@
 # AI Fluency: Framework and foundations
 
-**Course by:** Anthropic · **Lessons:** 14 · **Type:** concepts and reflection
+**Curso de:** Anthropic · **Aulas:** 14 · **Tipo:** conceitos e reflexão
 
-[← Back to the index](README.md)
+[← Voltar ao índice](README.md)
 
-## In one paragraph
+## Em um parágrafo
 
-AI fluency is the ability to work with AI in a way that is effective, efficient, ethical and safe. It isn't about collecting prompts. The course organizes it into four skills, the **4Ds**, which don't depend on a specific tool and so stay useful as models change.
+Fluência em IA é a capacidade de trabalhar com IA de forma eficaz, eficiente, ética e segura. Não se trata de colecionar prompts. O curso a organiza em quatro competências, os **4Ds**, que não dependem de uma ferramenta específica e por isso continuam úteis conforme os modelos mudam.
 
-## Three ways of working with AI
+## Três formas de trabalhar com IA
 
-| Mode | Who does what | Good for |
+| Modo | Quem faz o quê | Bom para |
 |---|---|---|
-| **Automation** | I define the task and the AI executes it | Clear outcomes, such as a summary or a draft |
-| **Augmentation** | We work on it together | Open problems, such as an architecture decision |
-| **Agency** | I set up the AI to act on its own, within the behavior I defined | Ongoing work, such as sorting incoming messages |
+| **Automation** (automação) | Eu defino a tarefa e a IA executa | Resultados claros, como um resumo ou rascunho |
+| **Augmentation** (colaboração) | Trabalhamos juntos | Problemas abertos, como uma decisão de arquitetura |
+| **Agency** (autonomia) | Eu configuro a IA para agir sozinha, dentro do comportamento que defini | Trabalho contínuo, como organizar mensagens recebidas |
 
-None is better than the others, and one project can use all three.
+Nenhum é melhor que os outros, e um mesmo projeto pode usar os três.
 
-## How generative AI works, in short
+## Como a IA generativa funciona, em resumo
 
-- It **creates** content, while traditional AI mostly classifies or predicts.
-- Three things made it possible: the transformer architecture, huge amounts of data, and computing power.
-- **Pre-training** teaches the model patterns by predicting what comes next. **Fine-tuning** teaches it to follow instructions.
-- The **context window** is its working memory. What isn't there doesn't exist for the model, unless it has a tool to fetch it.
-- Main limits: knowledge cutoff, hallucinations, context size and complex reasoning.
+- Ela **cria** conteúdo, enquanto a IA tradicional, em geral, classifica ou prevê.
+- Três fatores a tornaram possível: a arquitetura transformer, uma quantidade enorme de dados e poder computacional.
+- O **pré-treinamento** ensina padrões ao modelo, que aprende a prever o que vem a seguir. O **fine-tuning** o ensina a seguir instruções.
+- A **janela de contexto** é a memória de trabalho. O que não está nela não existe para o modelo, a menos que ele tenha uma ferramenta para buscar.
+- Principais limites: data de corte do conhecimento, alucinações, tamanho do contexto e raciocínio complexo.
 
-## The 4Ds
+## Os 4Ds
 
-### 1. Delegation: what should AI do?
+### 1. Delegation (delegação): o que a IA deve fazer?
 
-- **Problem awareness:** know the goal and the work involved before opening a chat.
-- **Platform awareness:** know what each AI system does well and badly.
-- **Task delegation:** split the work so each side does what it is best at.
+- **Consciência do problema:** conhecer o objetivo e o trabalho envolvido antes de abrir um chat.
+- **Consciência da plataforma:** saber o que cada sistema de IA faz bem e mal.
+- **Delegação de tarefas:** dividir o trabalho para que cada lado faça o que faz melhor.
 
-The goal is not to automate everything. It's to find the best split.
+O objetivo não é automatizar tudo, e sim encontrar a melhor divisão.
 
-### 2. Description: how do I ask?
+### 2. Description (descrição): como eu peço?
 
-- **Product:** what I want, including format, audience and level of detail.
-- **Process:** how the AI should approach it.
-- **Performance:** how it should behave with me, for example brief or detailed, supportive or critical.
+- **Produto:** o que eu quero, com formato, público e nível de detalhe.
+- **Processo:** como a IA deve abordar a tarefa.
+- **Performance:** como ela deve se comportar comigo, por exemplo, breve ou detalhada, apoiadora ou crítica.
 
-Six prompting techniques support this:
+Seis técnicas de prompt ajudam nisso:
 
-1. Give context.
-2. Show examples.
-3. Set constraints.
-4. Break complex work into steps.
-5. Ask it to think before answering.
-6. Define a role or tone.
+1. Dar contexto.
+2. Mostrar exemplos.
+3. Definir restrições.
+4. Dividir trabalhos complexos em etapas.
+5. Pedir que pense antes de responder.
+6. Definir um papel ou tom.
 
-One extra: ask the AI to improve the prompt itself.
+Um extra: pedir que a própria IA melhore o prompt.
 
-### 3. Discernment: is the result good?
+### 3. Discernment (discernimento): o resultado é bom?
 
-- **Product:** is it accurate, coherent and relevant?
-- **Process:** does the reasoning hold, or did it skip something?
-- **Performance:** is the way it's working with me helping?
+- **Produto:** está correto, coerente e relevante?
+- **Processo:** o raciocínio se sustenta ou pulou alguma coisa?
+- **Performance:** a forma como ela trabalha comigo está ajudando?
 
-Discernment depends on knowing the subject. The less I know about a topic, the more I need outside sources to check the answer.
+O discernimento depende de conhecer o assunto. Quanto menos eu sei sobre um tema, mais preciso de fontes externas para conferir a resposta.
 
-### 4. Diligence: can I stand behind it?
+### 4. Diligence (diligência): eu assumo a responsabilidade por isso?
 
-- **Creation:** choose the system carefully, and think about which data I share with it.
-- **Transparency:** be honest about AI's role with the people who need to know.
-- **Deployment:** verify what I publish and take responsibility for it.
+- **Criação:** escolher o sistema com cuidado e pensar em quais dados compartilho com ele.
+- **Transparência:** ser honesto sobre o papel da IA com quem precisa saber.
+- **Entrega:** verificar o que publico e me responsabilizar por isso.
 
-## The loop that matters most
+## O ciclo que mais importa
 
 ```
-describe  ->  evaluate  ->  refine  ->  describe again
+descrever  ->  avaliar  ->  refinar  ->  descrever de novo
 ```
 
-Description and Discernment are two halves of the same cycle. A weak first answer is usually a sign to improve the description, not to give up.
+Description e Discernment são as duas metades do mesmo ciclo. Uma primeira resposta fraca costuma ser sinal de que preciso melhorar a descrição, não de desistir.
 
-## Quick checklist
+## Checklist rápido
 
-- [ ] Do I know what a good result looks like?
-- [ ] Should AI do this, help with this, or stay out of it?
-- [ ] Did I give context, format and constraints?
-- [ ] Did I check facts and reasoning, not only the writing?
-- [ ] Is there sensitive data in what I shared?
-- [ ] Would I sign my name under this?
+- [ ] Eu sei como é um bom resultado?
+- [ ] A IA deve fazer isto, ajudar nisto ou ficar de fora?
+- [ ] Dei contexto, formato e restrições?
+- [ ] Conferi os fatos e o raciocínio, e não só o texto?
+- [ ] Há dados sensíveis no que compartilhei?
+- [ ] Eu assinaria embaixo?

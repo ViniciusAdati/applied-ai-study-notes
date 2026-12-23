@@ -1,100 +1,100 @@
 # Build an MCP server
 
-**Course by:** Anthropic · **Lessons:** 13 · **Type:** technical reading, with Python examples
+**Curso de:** Anthropic · **Aulas:** 13 · **Tipo:** leitura técnica, com exemplos em Python
 
-**Practice:** [spaced-repetition-mcp-server](https://github.com/ViniciusAdati/spaced-repetition-mcp-server)
+**Prática:** [spaced-repetition-mcp-server](https://github.com/ViniciusAdati/spaced-repetition-mcp-server)
 
-[← Back to the index](README.md)
+[← Voltar ao índice](README.md)
 
-## In one paragraph
+## Em um parágrafo
 
-MCP (Model Context Protocol) is an open standard for connecting AI assistants to external systems. I write one server for my system, and any compatible client can use it. The course goes from choosing whether MCP is the right option to designing, testing and hosting a server.
+MCP (Model Context Protocol) é um padrão aberto para conectar assistentes de IA a sistemas externos. Escrevo um servidor para o meu sistema, e qualquer cliente compatível pode usá-lo. O curso vai da decisão de usar ou não o MCP até desenhar, testar e hospedar um servidor.
 
 ```
-AI assistant (MCP client)  ->  MCP server  ->  API, database or files
+Assistente de IA (cliente MCP)  ->  servidor MCP  ->  API, banco de dados ou arquivos
 ```
 
-## 1. Is MCP the right choice?
+## 1. MCP é a escolha certa?
 
-| Situation | Option |
+| Situação | Opção |
 |---|---|
-| Only one app that I build needs the system | Call the API directly |
-| A coding assistant on my computer, and a CLI already exists | Use the CLI |
-| Assistants used on the web or on phones, or several clients | Remote MCP server |
-| Only me, on my computer | Local MCP server |
+| Só um app que eu construo precisa do sistema | Chamar a API diretamente |
+| Um assistente de código no meu computador, e já existe uma CLI | Usar a CLI |
+| Assistentes usados na web ou no celular, ou vários clientes | Servidor MCP remoto |
+| Só eu, no meu computador | Servidor MCP local |
 
-## 2. Designing tools
+## 2. Como desenhar as tools
 
-- **One tool per task, not per endpoint.** If finding a room takes two API calls, that is still one tool.
-- **Separate reading from writing**, so lookups can be always allowed while changes ask for confirmation.
-- **Return only what is needed.** Everything a tool returns takes up space in the model's context.
-- **The model never sees the code.** It sees the name, the description and the input types.
+- **Uma tool por tarefa, não por endpoint.** Se achar uma sala exige duas chamadas à API, ainda é uma tool só.
+- **Separar leitura de escrita**, para liberar sempre as consultas e pedir confirmação nas alterações.
+- **Devolver só o necessário.** Tudo o que uma tool devolve ocupa espaço no contexto do modelo.
+- **O modelo nunca vê o código.** Ele vê o nome, a descrição e os tipos das entradas.
 
-A good description says what the tool does, when to use it, and what it **can't** do. The last part is the easiest to forget, and it stops the model from guessing.
+Uma boa descrição diz o que a tool faz, quando usá-la e o que ela **não** faz. A última parte é a mais fácil de esquecer, e é ela que evita que o modelo adivinhe.
 
-## 3. Errors the model can act on
+## 3. Erros que o modelo consegue usar
 
-An error should say what went wrong and what to do next. The next step depends on who can fix it:
+Um erro deve dizer o que deu errado e o que fazer em seguida. O próximo passo depende de quem pode resolver:
 
-| Who can fix it | What the message should say |
+| Quem pode resolver | O que a mensagem deve dizer |
 |---|---|
-| The model | How to correct the call |
-| The user | What to ask them |
-| Neither | To stop and report the problem |
+| O modelo | Como corrigir a chamada |
+| A pessoa | O que perguntar a ela |
+| Nenhum dos dois | Parar e avisar sobre o problema |
 
-With the Python SDK, `ToolError` is what sends both the message and the failure flag:
+No SDK de Python, é o `ToolError` que envia a mensagem e também marca a falha:
 
-| In the tool | Message arrives? | Marked as failed? |
+| Na tool | A mensagem chega? | Marcado como falha? |
 |---|---|---|
-| `raise ToolError("...")` | Yes | Yes |
-| `return {"error": "..."}` | Yes | No |
-| `raise ValueError("...")` | No | Yes |
+| `raise ToolError("...")` | Sim | Sim |
+| `return {"error": "..."}` | Sim | Não |
+| `raise ValueError("...")` | Não | Sim |
 
-**The dangerous case:** a write that times out may have worked. The message must say so and ask the model not to retry, or the action can happen twice.
+**O caso perigoso:** uma gravação que estoura o tempo pode ter funcionado. A mensagem precisa dizer isso e pedir que o modelo não tente de novo, ou a ação pode acontecer duas vezes.
 
-## 4. Tools, resources and prompts
+## 4. Tools, resources e prompts
 
-| Type | Who triggers it | Use it for |
+| Tipo | Quem aciona | Usar para |
 |---|---|---|
-| **Tool** | The model | Actions, and data it looks up during a task |
-| **Resource** | The user | Data attached to a message |
-| **Prompt** | The user | A message that gets sent often |
+| **Tool** | O modelo | Ações e dados que ele consulta durante uma tarefa |
+| **Resource** | A pessoa | Dados anexados a uma mensagem |
+| **Prompt** | A pessoa | Uma mensagem enviada com frequência |
 
-Some clients also let the model read resources by itself, so confidential data shouldn't be exposed as one.
+Alguns clientes também deixam o modelo ler resources sozinho, então dados confidenciais não devem ser expostos assim.
 
-## 5. Testing
+## 5. Testes
 
-- Test with the **MCP Inspector** before connecting a model. If the result is wrong there, the bug is in the server.
-- Calls are real, so use test data for tools that write.
-- Break things on purpose and read the error messages.
-- The Inspector doesn't pass on terminal environment variables. They need the `-e` option.
-- On a local server, `print()` goes to the channel the protocol uses. Log with `logging` instead.
+- Testar com o **MCP Inspector** antes de conectar um modelo. Se o resultado estiver errado ali, o bug está no servidor.
+- As chamadas são reais, então use dados de teste nas tools que gravam.
+- Quebrar coisas de propósito e ler as mensagens de erro.
+- O Inspector não repassa as variáveis de ambiente do terminal. Elas precisam da opção `-e`.
+- Em um servidor local, `print()` vai para o canal que o protocolo usa. Registre logs com `logging`.
 
-## 6. Hosting for other people
+## 6. Hospedar para outras pessoas
 
-- **Transport:** `stdio` for a local server, Streamable HTTP for a remote one.
-- **Sign-in:**
+- **Transporte:** `stdio` para um servidor local, Streamable HTTP para um remoto.
+- **Login:**
 
-| Situation | Option |
+| Situação | Opção |
 |---|---|
-| Public data, read only, cheap to run | No sign-in |
-| Only need to block outsiders | API key |
-| Need to know who each person is | OAuth |
+| Dados públicos, só leitura, barato de rodar | Sem login |
+| Só preciso bloquear quem é de fora | Chave de API |
+| Preciso saber quem é cada pessoa | OAuth |
 
-- **State between calls:** return an ID, called a *handle*, and ask for it in the next tool. Guessing "the most recent one" fails as soon as someone has two.
-- **Long tasks:** send progress updates, because each one restarts the client's timeout.
-- **Always:** validate inputs, control access, limit the call rate, sanitize outputs, and keep secrets out of code, URLs and logs.
+- **Estado entre chamadas:** devolver um ID, chamado de *handle*, e pedi-lo na próxima tool. Supor "o mais recente" falha assim que alguém tem dois.
+- **Tarefas longas:** enviar atualizações de progresso, porque cada uma reinicia o tempo limite do cliente.
+- **Sempre:** validar entradas, controlar acesso, limitar a taxa de chamadas, sanitizar saídas e manter segredos fora do código, das URLs e dos logs.
 
-## From theory to practice
+## Da teoria à prática
 
-The course is reading only, so I applied it in a [local server that manages a spaced repetition queue](https://github.com/ViniciusAdati/spaced-repetition-mcp-server):
+O curso é só leitura, então apliquei o conteúdo em um [servidor local que gerencia uma fila de revisão espaçada](https://github.com/ViniciusAdati/spaced-repetition-mcp-server):
 
-| Idea from the course | Where it is in the project |
+| Ideia do curso | Onde está no projeto |
 |---|---|
-| Separate reading from writing | `listar_revisoes` reads; `adicionar_conceito` and `registrar_resultado` write |
-| Errors with a next step | A duplicate concept points to the tool that records results |
-| Safe repeats | A review that isn't due yet is refused, so it can't count twice |
-| Tool, resource and prompt | All three are there |
-| Testing without a model | Automated tests with an MCP client, plus the Inspector |
+| Separar leitura de escrita | `listar_revisoes` lê; `adicionar_conceito` e `registrar_resultado` gravam |
+| Erros com próximo passo | Um conceito repetido aponta para a tool que registra resultados |
+| Repetição segura | Uma revisão que ainda não venceu é recusada, então não conta duas vezes |
+| Tool, resource e prompt | Os três estão lá |
+| Testar sem um modelo | Testes automatizados com um cliente MCP, além do Inspector |
 
-Not covered by the project yet: remote hosting, sign-in, handles and progress updates.
+Ainda não cobertos pelo projeto: hospedagem remota, login, handles e atualizações de progresso.

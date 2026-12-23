@@ -1,22 +1,22 @@
-# Applied AI Study Notes
+# Anotações de estudo em IA aplicada
 
-My study notes on applied AI: what each course covers, the ideas I want to keep, and the project where I put them into practice.
+[🇺🇸 English version](https://github.com/ViniciusAdati/applied-ai-study-notes/tree/main)
 
-> 🇧🇷 **Em resumo:** minhas anotações de estudo em IA aplicada. Para cada curso, registro as ideias principais, um guia rápido para consulta e o projeto em que coloquei o conteúdo em prática.
+Minhas anotações de estudo em IA aplicada: o que cada curso aborda, as ideias que quero guardar e o projeto em que as coloquei em prática.
 
-## Courses
+## Cursos
 
-| # | Course | Focus | Notes | Practice |
+| # | Curso | Foco | Anotações | Prática |
 |---|---|---|---|---|
-| 1 | AI Fluency: Framework and foundations | Working with AI effectively and responsibly | [Read](01-ai-fluency.md) | Concepts |
-| 2 | Build an MCP server | Connecting AI assistants to real systems | [Read](02-build-an-mcp-server.md) | [spaced-repetition-mcp-server](https://github.com/ViniciusAdati/spaced-repetition-mcp-server) |
+| 1 | AI Fluency: Framework and foundations | Trabalhar com IA de forma eficaz e responsável | [Ler](01-ai-fluency.md) | Conceitos |
+| 2 | Build an MCP server | Conectar assistentes de IA a sistemas reais | [Ler](02-build-an-mcp-server.md) | [spaced-repetition-mcp-server](https://github.com/ViniciusAdati/spaced-repetition-mcp-server) |
 
-## How the two connect
+## Como os dois se conectam
 
-The first course is about judgment: what to hand over to AI, how to ask for it, and how to check the result. The second is about engineering: giving a model safe, well-described ways to act on a system.
+O primeiro curso trata de critério: o que entregar para a IA, como pedir e como conferir o resultado. O segundo trata de engenharia: dar a um modelo formas seguras e bem descritas de agir em um sistema.
 
-They meet in tool design. A tool description is *Description* written for a model, a confirmation before a write leaves room for *Discernment*, and input validation and access control are *Diligence* in code.
+Eles se encontram no desenho das tools. A descrição de uma tool é *Description* escrita para um modelo, a confirmação antes de gravar abre espaço para o *Discernment*, e a validação de entradas e o controle de acesso são *Diligence* em código.
 
-## About these notes
+## Sobre estas anotações
 
-These are summaries, not a replacement for the courses. Both are free and published by Anthropic, and the original material belongs to its authors.
+São resumos e não substituem os cursos. Os dois são gratuitos e publicados pela Anthropic, e o material original pertence aos autores.
